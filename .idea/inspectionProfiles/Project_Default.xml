@@ -1,0 +1,31 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="PyPackageRequirementsInspection" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="ignoredPackages">
+        <list>
+          <option value="anticaptchaofficial" />
+          <option value="automat" />
+          <option value="cached-property" />
+          <option value="cffi" />
+          <option value="constantly" />
+          <option value="graypy" />
+          <option value="h2" />
+          <option value="hpack" />
+          <option value="hyperframe" />
+          <option value="hyperlink" />
+          <option value="incremental" />
+          <option value="isodate" />
+          <option value="priority" />
+          <option value="pyasn1" />
+          <option value="pyasn1-modules" />
+          <option value="pycparser" />
+          <option value="pydispatcher" />
+          <option value="pytz" />
+          <option value="requests-file" />
+          <option value="service-identity" />
+        </list>
+      </option>
+    </inspection_tool>
+  </profile>
+</component>
