@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [tool.poetry.scripts]
-escalas = "notas_musicais.cli:app"
+notas-musicais = "notas_musicais.cli:app"
 
 [tool.poetry]
 packages = [{include = "notas_musicais", from = "src"}]
