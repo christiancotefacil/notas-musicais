@@ -39,3 +39,15 @@ def test_acorde_cli_deve_conter_as_notas_na_resposta(nota):
 def test_acorde_cli_deve_conter_as_notas_na_resposta(grau):
     result = runner.invoke(app, ['acorde', 'C'])
     assert grau in result.stdout
+
+
+@pytest.mark.parametrize('grau', ['I', 'ii', 'iii', 'IV', 'V', 'vi', 'vii°'])
+def test_campo_harmonico_cli_deve_conter_os_graus(grau):
+    result = runner.invoke(app, ['campo-harmonico', 'C'])
+    assert grau in result.stdout
+
+
+@pytest.mark.parametrize('cifra', ['C', 'Dm', 'Em', 'F', 'G', 'Am', 'B°'])
+def test_campo_harmonico_cli_deve_conter_todas_cifras(cifra):
+    result = runner.invoke(app, ['campo-harmonico', 'C'])
+    assert cifra in result.stdout
