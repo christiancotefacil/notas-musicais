@@ -41,15 +41,18 @@ def test_deve_retornar_um_erro_dizendo_que_a_escala_nao_existe():
 
 
 @pytest.mark.parametrize(
-    'tonica,esperado',
+    'tonica,tonalidade, esperado',
     [
-        ('C', ['C', 'D', 'E', 'F', 'G', 'A', 'B']),
-        ('C#', ['C#', 'D#', 'F', 'F#', 'G#', 'A#', 'C']),
-        ('F', ['F', 'G', 'A', 'A#', 'C', 'D', 'E']),
+        ('C', 'maior', ['C', 'D', 'E', 'F', 'G', 'A', 'B']),
+        ('C#', 'maior', ['C#', 'D#', 'F', 'F#', 'G#', 'A#', 'C']),
+        ('F', 'maior', ['F', 'G', 'A', 'A#', 'C', 'D', 'E']),
+        ('C', 'menor', ['C', 'D', 'D#', 'F', 'G', 'G#', 'A#']),
+        ('F', 'menor', ['F', 'G', 'G#', 'A#', 'C', 'C#', 'D#']),
+        ('C#', 'menor', ['C#', 'D#', 'E', 'F#', 'G#', 'A', 'B']),
     ],
 )
-def test_deve_retornar_as_notas_corretas(tonica, esperado):
-    result = escala(tonica, 'maior')
+def test_deve_retornar_as_notas_corretas(tonica, tonalidade, esperado):
+    result = escala(tonica, tonalidade)
 
     assert result['notas'] == esperado
 
