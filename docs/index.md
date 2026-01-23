@@ -1,13 +1,16 @@
 ![logo do projeto](assets/logo.png){ width="300" .center }
 # Notas musicais
 
-Notas musicais é um CLI para ajudar na formação de escalas e acordes
+Notas musicais é um CLI para ajudar na formação de escalas e acordes e campos harmônicos
+
+Toda aplicação é baseada em um comando chamado `notas-musicais`. Esse comando tem um subcomando relacionado
+a cada ação que a aplicação pode realizar. Como `escalas`, `acordes` e `campo-harmonico` 
 
 Temos dois comandos disponíveis `escala` e `acorde`
 
-## Escalas
-
 ## Como usar?
+
+## Escalas
 
 Você pode chamar as escalas via linha de comando. Por exemplo:
 
@@ -55,26 +58,7 @@ poetry run notas-musicais escala D# menor
 └────┴────┴─────┴────┴────┴────┴─────┘
 ```
 
-## para Mais informações sobre o CLI
-
-Você pode usar a flag `--help` para consultar mais opções
-
-```bash
-poetry run notas-musicais --help
-                                                                                                                                                              
-                                                                                                                                                              
- Usage: notas-musicais [OPTIONS] [TONICA] [TONALIDADE]                                                                                                               
-                                                                                                                                                              
-╭─ Arguments ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│   tonica          [TONICA]      Tônica da escala [default: C]                                                                                              │
-│   tonalidade      [TONALIDADE]  Tonalidade da escala [default: maior]                                                                                      │
-╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Options ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ --install-completion          Install completion for the current shell.                                                                                    │
-│ --show-completion             Show completion for the current shell, to copy it or customize the installation.                                             │
-│ --help                        Show this message and exit.                                                                                                  │
-╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-```
+## Para Mais informações sobre o CLI
 
 ## Acordes
 
@@ -103,4 +87,72 @@ poetry run notaas-musicais acorde C+
 ```
 
 
-Até o momente você pode usar acordes maiores, menores, diminuto e aumentados
+Até o momento você pode usar acordes maiores, menores, diminuto e aumentados
+
+## Campo harmônico
+
+Você pode chamar os campos harmônicos via o subcomando `campo-harmonico`. Por exemplo
+
+```bash
+poetry run notas-musicais campo-harmonico
+
+┏━━━┳━━━━┳━━━━━┳━━━━┳━━━┳━━━━┳━━━━━━┓
+┃ I ┃ ii ┃ iii ┃ IV ┃ V ┃ vi ┃ vii° ┃
+┡━━━╇━━━━╇━━━━━╇━━━━╇━━━╇━━━━╇━━━━━━┩
+│ C │ Dm │ Em  │ F  │ G │ Am │ B°   │
+└───┴────┴─────┴────┴───┴────┴──────┘
+```
+
+Por padrão os parâmetros utilizados são a tônica de `C` e o campo harmônico `maior`
+
+### Alterações nos campos harmônicos
+
+Vocẽ pode alterar os parametros da tônica ou da tonalidade
+
+```bash
+poetry run notas-musicais campo-harmonico [TONICA] [TONALIDADE] 
+```
+
+#### Alteração na tõnica do campo
+
+Um exemplo com o campo harmônico de `E`
+
+```bash
+┏━━━┳━━━━━┳━━━━━┳━━━━┳━━━┳━━━━━┳━━━━━━┓
+┃ I ┃ ii  ┃ iii ┃ IV ┃ V ┃ vi  ┃ vii° ┃
+┡━━━╇━━━━━╇━━━━━╇━━━━╇━━━╇━━━━━╇━━━━━━┩
+│ E │ F#m │ G#m │ A  │ B │ C#m │ D#°  │
+└───┴─────┴─────┴────┴───┴─────┴──────┘
+```
+
+#### Alteração da tonalidade do capo
+
+Um exemplo utilizando o campo harmônico de `E` na tonalidade `menor`:
+
+```bash
+┏━━━━┳━━━━━┳━━━━━┳━━━━┳━━━━┳━━━━┳━━━━━┓
+┃ i  ┃ ii° ┃ III ┃ iv ┃ v  ┃ VI ┃ VII ┃
+┡━━━━╇━━━━━╇━━━━━╇━━━━╇━━━━╇━━━━╇━━━━━┩
+│ Em │ F#° │ G   │ Am │ Bm │ C  │ D   │
+└────┴─────┴─────┴────┴────┴────┴─────┘
+```
+
+
+Você pode usar a flag `--help` para consultar mais opções
+
+```bash
+poetry run notas-musicais --help
+                                                                                                                                                              
+ Usage: notas-musicais [OPTIONS] COMMAND [ARGS]...                                                                                                            
+                                                                                                                                                              
+╭─ Options ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ --install-completion          Install completion for the current shell.                                                                                    │
+│ --show-completion             Show completion for the current shell, to copy it or customize the installation.                                             │
+│ --help                        Show this message and exit.                                                                                                  │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Commands ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ campo-harmonico                                                                                                                                            │
+│ acorde                                                                                                                                                     │
+│ escala                                                                                                                                                     │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+```
